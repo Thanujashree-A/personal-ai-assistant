@@ -1,4 +1,4 @@
-const STORAGE_CHAT_KEY = "thanu_assistant_history_v3";
+const STORAGE_CHAT_KEY = "thanu_assistant_history_v4";
 
 const messagesEl = document.getElementById("messages");
 const chatForm = document.getElementById("chatForm");
@@ -11,6 +11,12 @@ const aiStatusText = document.getElementById("aiStatusText");
 const mobileStatus = document.getElementById("mobileStatus");
 const toastEl = document.getElementById("toast");
 
+// Mobile drawer controls
+const profileSidebar = document.getElementById("profileSidebar");
+const drawerBackdrop = document.getElementById("drawerBackdrop");
+const openDrawerBtn = document.getElementById("openDrawerBtn");
+const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+
 let history = [];
 let isBusy = false;
 let toastTimer;
@@ -20,6 +26,13 @@ function showToast(msg) {
   toastEl.classList.remove("hidden");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2500);
+}
+
+function setDrawer(open) {
+  profileSidebar.classList.toggle("open", open);
+  drawerBackdrop.classList.toggle("open", open);
+  openDrawerBtn.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
 }
 
 function escapeHtml(text) {
@@ -104,9 +117,9 @@ function renderHeroWelcome() {
   const hero = document.createElement("div");
   hero.className = "hero-welcome";
   hero.innerHTML = `
-    <div class="eyebrow">READY TO HELP</div>
-    <h3>Hi! I'm <span>Thanujashree A.'s</span> personal assistant.</h3>
-    <p>Ask me anything about her QA Automation skills, Zoho ManageEngine Site24x7 internship, E-Cell IIT Madras LOR, projects, hackathon wins, or whether she's a great fit for your team.</p>
+    <div class="mono-tag">WELCOME · DOSSIER ASSISTANT</div>
+    <h3>Hi, I represent <em>Thanujashree A.</em></h3>
+    <p>Ask about her QA Automation engineering skills, Zoho ManageEngine Site24x7 internship, E-Cell IIT Madras Letter of Recommendation, projects, hackathon wins, or how she fits your team.</p>
   `;
   messagesEl.appendChild(hero);
 }
@@ -118,8 +131,8 @@ function scrollToBottom() {
 function copyText(text) {
   if (!text) return;
   navigator.clipboard.writeText(text).then(
-    () => showToast("Copied to clipboard!"),
-    () => showToast("Copy failed — please select manually.")
+    () => showToast("Copied to clipboard"),
+    () => showToast("Copy failed — please select manually")
   );
 }
 
@@ -151,7 +164,7 @@ function appendMessage(role, text, { isError = false, retryText = null } = {}) {
     } else if (retryText) {
       const retryBtn = document.createElement("button");
       retryBtn.type = "button";
-      retryBtn.className = "mini-action lime";
+      retryBtn.className = "mini-action accent";
       retryBtn.textContent = "↻ Retry";
       retryBtn.addEventListener("click", () => {
         wrapper.remove();
@@ -172,7 +185,7 @@ function appendTypingIndicator() {
   const wrapper = document.createElement("div");
   wrapper.className = "message assistant";
   wrapper.innerHTML =
-    '<div class="bubble"><div class="typing" aria-label="Thinking"><span></span><span></span><span></span></div></div>';
+    '<div class="bubble"><div class="typing-wrap" aria-label="Thinking"><div class="typing"><span></span><span></span><span></span></div><span class="typing-label">Composing reply…</span></div></div>';
   messagesEl.appendChild(wrapper);
   scrollToBottom();
   return wrapper;
@@ -200,7 +213,7 @@ function resetChat() {
   userInput.value = "";
   userInput.style.height = "auto";
   userInput.focus();
-  showToast("Chat cleared");
+  showToast("Conversation cleared");
 }
 
 async function sendMessage(text, { skipUserBubble = false } = {}) {
@@ -256,7 +269,9 @@ async function sendMessage(text, { skipUserBubble = false } = {}) {
     appendMessage("assistant", msg, { isError: true, retryText: message });
   } finally {
     setChatBusy(false);
-    userInput.focus();
+    if (window.innerWidth > 820) {
+      userInput.focus();
+    }
   }
 }
 
@@ -267,20 +282,29 @@ async function checkHealth() {
     const data = await res.json();
 
     if (data.apiKeyConfigured) {
-      aiStatusDot.className = "dot";
-      aiStatusText.textContent = "NVIDIA AI: Online";
-      mobileStatus.textContent = "AI Online";
+      aiStatusDot.className = "pulse-dot";
+      aiStatusText.textContent = "Assistant Online";
+      mobileStatus.textContent = "Online · Tap for profile";
     } else {
-      aiStatusDot.className = "dot error";
+      aiStatusDot.className = "pulse-dot error";
       aiStatusText.textContent = "API Key Missing";
       mobileStatus.textContent = "Key Missing";
     }
   } catch {
-    aiStatusDot.className = "dot error";
+    aiStatusDot.className = "pulse-dot error";
     aiStatusText.textContent = "Offline";
     mobileStatus.textContent = "Offline";
   }
 }
+
+openDrawerBtn.addEventListener("click", () => setDrawer(true));
+closeDrawerBtn.addEventListener("click", () => setDrawer(false));
+drawerBackdrop.addEventListener("click", () => setDrawer(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && profileSidebar.classList.contains("open")) {
+    setDrawer(false);
+  }
+});
 
 chatForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -296,7 +320,7 @@ userInput.addEventListener("keydown", (e) => {
 
 userInput.addEventListener("input", () => {
   userInput.style.height = "auto";
-  userInput.style.height = `${Math.min(userInput.scrollHeight, 130)}px`;
+  userInput.style.height = `${Math.min(userInput.scrollHeight, 128)}px`;
 });
 
 suggestionsEl.addEventListener("click", (e) => {

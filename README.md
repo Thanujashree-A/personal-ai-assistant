@@ -1,9 +1,9 @@
 # Personal AI Assistant — Thanujashree A.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Netlify-B6FF2E?style=for-the-badge&labelColor=050505)](https://thanujashree-assistant.netlify.app)
-[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-D7FFE0?style=for-the-badge&labelColor=1F2329)](https://nodejs.org/)
-[![Dependencies](https://img.shields.io/badge/Dependencies-Zero-D7FFE0?style=for-the-badge&labelColor=1F2329)](./package.json)
-[![AI Model](https://img.shields.io/badge/API-NVIDIA%20Build-B6FF2E?style=for-the-badge&labelColor=1F2329)](https://build.nvidia.com/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Netlify-C85A32?style=for-the-badge&labelColor=12100E)](https://thanujashree-assistant.netlify.app)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-D9A441?style=for-the-badge&labelColor=1A1714)](https://nodejs.org/)
+[![Dependencies](https://img.shields.io/badge/Dependencies-Zero-F4EFE6?style=for-the-badge&labelColor=1A1714)](./package.json)
+[![AI Model](https://img.shields.io/badge/API-NVIDIA%20Build-C85A32?style=for-the-badge&labelColor=1A1714)](https://build.nvidia.com/)
 
 A zero-dependency personal AI assistant chatbot built for **Thanujashree A.** to represent her background, QA Automation focus, internships, projects, and leadership experience to visitors and recruiters. Powered by the **NVIDIA Build API** (`nvidia/nemotron-3.5-lightning-30b-a3b`) and deployed on **Netlify** using serverless functions so API credentials stay strictly server-side.
 
@@ -18,7 +18,7 @@ A zero-dependency personal AI assistant chatbot built for **Thanujashree A.** to
 - **Role-Fit Alignment** — Evaluates hiring inquiries by mapping verified skills, projects, and leadership strengths to the role while highlighting primary career interest in **QA Engineering, QA Automation, and Software Testing**.
 - **Reliable Chat Experience** — Request timeouts with automatic retry on transient upstream failures, inline **Copy** and **Retry** controls, persistent `localStorage` chat history, markdown-lite rendering (headings, bold text, bullets, code, links), and live API health status.
 - **Zero-Dependency Dual Runtime** — Runs identically with Node.js locally (`server.js`) and as serverless endpoints on Netlify (`netlify/functions/`) without third-party npm packages.
-- **Responsive Dark Interface** — High-contrast **Zero Black (`#050505`)** and **Deep Graphite (`#1F2329`)** surfaces accented with **Lime Compute (`#B6FF2E`)** and **Ghost Green (`#D7FFE0`)**, paired with soft neutral body copy for comfortable reading across desktop and mobile.
+- **Responsive Editorial Cinema UI** — Warm Deep Espresso (`#12100E`), Terracotta (`#C85A32`), Burnished Gold (`#D9A441`), and Warm Ivory (`#F4EFE6`) aesthetic with subtle film grain, breathing spotlights, smooth reveal animations, and a slide-over profile drawer for mobile, tablet, and desktop.
 
 ---
 
