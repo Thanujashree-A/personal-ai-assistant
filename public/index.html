@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#12100E" />
-    <title>Thanujashree A. — Personal Assistant</title>
+    <meta name="theme-color" content="#080D0B" />
+    <title>Thanujashree A. — Personal AI Assistant</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -14,17 +14,20 @@
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <!-- Cinematic Atmosphere -->
+    <!-- Continuous Cinematic Motion Canvas & Overlay Layers -->
     <div class="cinema-backdrop" aria-hidden="true">
-      <div class="spotlight spotlight-1"></div>
-      <div class="spotlight spotlight-2"></div>
-      <div class="film-grain"></div>
+      <div class="volumetric-bloom bloom-copper"></div>
+      <div class="volumetric-bloom bloom-emerald"></div>
+      <div class="arch-grid-pattern"></div>
+      <canvas id="motesCanvas" class="motes-canvas"></canvas>
+      <div class="grain-overlay"></div>
     </div>
 
     <div class="app-shell">
-      <!-- Desktop / Tablet Dossier Sidebar & Mobile Slide-Over Drawer -->
+      <!-- Backdrop overlay for mobile drawer -->
       <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
+      <!-- Dossier Sidebar -->
       <aside id="profileSidebar" class="sidebar" aria-label="Thanujashree profile dossier">
         <div class="drawer-mobile-bar">
           <span class="mono-tag">DOSSIER · 01</span>
@@ -35,7 +38,8 @@
           </button>
         </div>
 
-        <section class="dossier-card reveal" style="--delay: 0.05s">
+        <!-- Dossier Card with Parallax Tilt & Shimmer -->
+        <section class="dossier-card shimmer-card reveal" id="tiltDossierCard" style="--delay: 0.08s">
           <div class="brand-row">
             <div class="monogram" aria-hidden="true">
               <span>TA</span>
@@ -46,7 +50,7 @@
             </div>
           </div>
 
-          <p class="brand-motto">
+          <p class="brand-motto mask-reveal">
             Quality is <em>deliberate.</em>
           </p>
           <p class="brand-bio">
@@ -54,48 +58,50 @@
           </p>
 
           <div class="stats-grid">
-            <div class="stat-tile">
-              <strong>7.8</strong>
+            <div class="stat-tile shimmer-card">
+              <strong class="count-up" data-target="7.8" data-decimals="1">0.0</strong>
               <span>CGPA</span>
             </div>
-            <div class="stat-tile">
-              <strong>3</strong>
+            <div class="stat-tile shimmer-card">
+              <strong class="count-up" data-target="3" data-decimals="0">0</strong>
               <span>Internships</span>
             </div>
-            <div class="stat-tile">
-              <strong>3rd</strong>
+            <div class="stat-tile shimmer-card">
+              <strong class="count-up-text" data-target="3rd">0th</strong>
               <span>Best Prize</span>
             </div>
-            <div class="stat-tile">
-              <strong>SIH</strong>
-              <span>2026</span>
+            <div class="stat-tile shimmer-card">
+              <strong class="count-up" data-target="2026" data-decimals="0">0</strong>
+              <span>SIH</span>
             </div>
           </div>
         </section>
 
-        <section class="links-card reveal" style="--delay: 0.14s">
+        <!-- Links Card with Specular Shimmer -->
+        <section class="links-card shimmer-card reveal" style="--delay: 0.16s">
           <div class="mono-tag">PUBLIC LINKS</div>
           <nav class="links-list" aria-label="External links">
-            <a href="https://thanukva07.netlify.app" target="_blank" rel="noopener noreferrer">
+            <a href="https://thanukva07.netlify.app" target="_blank" rel="noopener noreferrer" class="spring-link">
               <span>Portfolio</span>
               <span class="arrow">↗</span>
             </a>
-            <a href="https://www.linkedin.com/in/thanukva" target="_blank" rel="noopener noreferrer">
+            <a href="https://www.linkedin.com/in/thanukva" target="_blank" rel="noopener noreferrer" class="spring-link">
               <span>LinkedIn</span>
               <span class="arrow">↗</span>
             </a>
-            <a href="https://github.com/Thanujashree-A" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/Thanujashree-A" target="_blank" rel="noopener noreferrer" class="spring-link">
               <span>GitHub</span>
               <span class="arrow">↗</span>
             </a>
-            <a href="https://thanukva07.netlify.app/Thanujashree%20A%20QA.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="https://thanukva07.netlify.app/Thanujashree%20A%20QA.pdf" target="_blank" rel="noopener noreferrer" class="spring-link">
               <span>Resume PDF</span>
               <span class="arrow">↓</span>
             </a>
           </nav>
         </section>
 
-        <section class="status-card reveal" style="--delay: 0.22s">
+        <!-- Status Card -->
+        <section class="status-card reveal" style="--delay: 0.24s">
           <div class="status-row">
             <span class="pulse-dot" id="aiStatusDot"></span>
             <span id="aiStatusText">Checking assistant…</span>
@@ -104,9 +110,9 @@
         </section>
       </aside>
 
-      <!-- Main Chat Stage -->
+      <!-- Main Stage -->
       <main class="stage">
-        <header class="stage-header reveal" style="--delay: 0.08s">
+        <header class="stage-header reveal" style="--delay: 0.1s">
           <div class="header-left">
             <button id="openDrawerBtn" class="profile-trigger" type="button" aria-label="Open profile dossier" aria-expanded="false" aria-controls="profileSidebar">
               <span class="monogram sm" aria-hidden="true">TA</span>
@@ -121,7 +127,7 @@
 
             <div class="desktop-heading">
               <div class="mono-tag">PERSONAL ASSISTANT · CHENNAI</div>
-              <h2>Ask anything about <em>Thanujashree</em></h2>
+              <h2 class="mask-reveal">Ask anything about <em>Thanujashree</em></h2>
             </div>
           </div>
 
@@ -135,22 +141,22 @@
         <div id="messages" class="messages" role="log" aria-live="polite"></div>
 
         <div id="suggestions" class="suggestions" aria-label="Suggested prompts">
-          <button class="chip" type="button" data-prompt="Who is Thanujashree A. and what is her focus?">
+          <button class="chip spring-chip" type="button" data-prompt="Who is Thanujashree A. and what is her focus?">
             Who is she?
           </button>
-          <button class="chip" type="button" data-prompt="Tell me about her Zoho ManageEngine Site24x7 internship.">
+          <button class="chip spring-chip" type="button" data-prompt="Tell me about her Zoho ManageEngine Site24x7 internship.">
             Zoho internship
           </button>
-          <button class="chip" type="button" data-prompt="List her top projects and tech stack.">
+          <button class="chip spring-chip" type="button" data-prompt="List her top projects and tech stack.">
             Selected projects
           </button>
-          <button class="chip" type="button" data-prompt="What are her hackathon wins and E-Cell IIT Madras achievements?">
+          <button class="chip spring-chip" type="button" data-prompt="What are her hackathon wins and E-Cell IIT Madras achievements?">
             Achievements
           </button>
-          <button class="chip chip-accent" type="button" data-prompt="Is Thanujashree a good fit to hire for a QA Automation or Software Developer role?">
+          <button class="chip chip-accent spring-chip" type="button" data-prompt="Is Thanujashree a good fit to hire for a QA Automation or Software Developer role?">
             Hiring fit?
           </button>
-          <button class="chip" type="button" data-prompt="How can someone contact Thanujashree or view her GitHub and resume?">
+          <button class="chip spring-chip" type="button" data-prompt="How can someone contact Thanujashree or view her GitHub and resume?">
             Contact &amp; links
           </button>
         </div>
