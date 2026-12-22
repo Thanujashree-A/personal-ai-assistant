@@ -126,26 +126,6 @@ personal-ai-assistant/
 
    Open `http://localhost:3000` in your browser.
 
----
-
-## Deployment (Netlify)
-
-1. Push this repository to GitHub (`.gitignore` excludes `.env`, `node_modules/`, and `.netlify/`).
-2. In **Netlify**, select **Add new site → Import an existing project** and connect `personal-ai-assistant`.
-3. Build settings are detected automatically from `netlify.toml`:
-   - **Publish directory:** `public`
-   - **Functions directory:** `netlify/functions`
-4. Open **Project configuration → Environment variables** and add:
-
-   | Variable | Value |
-   | --- | --- |
-   | `NVIDIA_API_KEY` | Your NVIDIA Build API key |
-   | `NVIDIA_MODEL` | `nvidia/nemotron-3.5-lightning-30b-a3b` |
-
-5. Deploy the site. `/api/chat`, `/api/health`, and `/api/profile` redirect to Netlify Functions automatically.
-
----
-
 ## Environment Variables
 
 | Variable | Required | Default | Purpose |
