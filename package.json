@@ -1,0 +1,12 @@
+{
+  "name": "personal-ai-assistant",
+  "version": "1.0.0",
+  "description": "Personal AI Assistant chatbot for Thanujashree A. powered by NVIDIA Build API, ready for local Node.js and Netlify deployment.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
