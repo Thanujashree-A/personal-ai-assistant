@@ -112,6 +112,15 @@
 
       <!-- Main Stage -->
       <main class="stage">
+        <!-- In-Stage 60fps Cinematic Ambient Motion -->
+        <div class="stage-ambient" aria-hidden="true">
+          <div class="stage-bloom stage-bloom-copper"></div>
+          <div class="stage-bloom stage-bloom-emerald"></div>
+          <div class="stage-grid"></div>
+          <canvas id="stageMotesCanvas" class="motes-canvas"></canvas>
+          <div class="stage-grain"></div>
+        </div>
+
         <header class="stage-header reveal" style="--delay: 0.1s">
           <div class="header-left">
             <button id="openDrawerBtn" class="profile-trigger" type="button" aria-label="Open profile dossier" aria-expanded="false" aria-controls="profileSidebar">

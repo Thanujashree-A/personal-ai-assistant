@@ -21,6 +21,7 @@ const closeDrawerBtn = document.getElementById("closeDrawerBtn");
 // Parallax & Canvas Elements
 const tiltDossierCard = document.getElementById("tiltDossierCard");
 const motesCanvas = document.getElementById("motesCanvas");
+const stageMotesCanvas = document.getElementById("stageMotesCanvas");
 
 let history = [];
 let isBusy = false;
@@ -110,47 +111,57 @@ function renderMarkdownLite(rawText) {
 /* -------------------------------------------------------------
    2. Floating Copper & Sage Motes Canvas
 ------------------------------------------------------------- */
-function initMotesCanvas() {
-  if (!motesCanvas || prefersReducedMotion) return;
-  const ctx = motesCanvas.getContext("2d");
-  let width, height;
-  let particles = [];
+function setupMoteCanvas(canvas, { fullViewport = false, densityDivisor = 25, maxParticles = 45 } = {}) {
+  if (!canvas || prefersReducedMotion) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  const particles = [];
 
   function resize() {
-    width = motesCanvas.width = window.innerWidth;
-    height = motesCanvas.height = window.innerHeight;
+    if (fullViewport) {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    } else {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = canvas.width = Math.max(1, Math.floor(rect.width));
+      height = canvas.height = Math.max(1, Math.floor(rect.height));
+    }
   }
 
   window.addEventListener("resize", resize);
   resize();
 
   const colors = [
-    "rgba(212, 140, 106, ", // Copper
-    "rgba(82, 183, 136, ",  // Sage
+    "rgba(212, 140, 106, ", // Brushed Copper
+    "rgba(82, 183, 136, ",  // Sage Emerald
   ];
 
-  const particleCount = Math.min(Math.floor(window.innerWidth / 25), 45);
+  const particleCount = Math.min(Math.max(16, Math.floor(width / densityDivisor)), maxParticles);
 
   for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      size: Math.random() * 2 + 0.8,
+      size: Math.random() * 2 + 0.9,
       colorPrefix: colors[Math.floor(Math.random() * colors.length)],
-      alpha: Math.random() * 0.4 + 0.1,
-      speedX: (Math.random() - 0.5) * 0.3,
-      speedY: -Math.random() * 0.4 - 0.1,
-      pulseSpeed: Math.random() * 0.02 + 0.005,
+      alpha: Math.random() * 0.45 + 0.15,
+      speedX: (Math.random() - 0.5) * 0.32,
+      speedY: -Math.random() * 0.42 - 0.12,
+      pulseSpeed: Math.random() * 0.015 + 0.004,
     });
   }
 
   function animate() {
     ctx.clearRect(0, 0, width, height);
+    const now = Date.now();
 
-    for (let p of particles) {
+    for (const p of particles) {
       p.x += p.speedX;
       p.y += p.speedY;
-      p.alpha += Math.sin(Date.now() * p.pulseSpeed) * 0.003;
+      p.alpha += Math.sin(now * p.pulseSpeed) * 0.003;
 
       if (p.y < -10) {
         p.y = height + 10;
@@ -159,19 +170,24 @@ function initMotesCanvas() {
       if (p.x < -10) p.x = width + 10;
       if (p.x > width + 10) p.x = -10;
 
-      const currentAlpha = Math.max(0.05, Math.min(0.6, p.alpha));
+      const currentAlpha = Math.max(0.08, Math.min(0.68, p.alpha));
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fillStyle = p.colorPrefix + currentAlpha + ")";
-      ctx.shadowBlur = p.size * 3;
-      ctx.shadowColor = p.colorPrefix + "0.5)";
+      ctx.shadowBlur = p.size * 3.5;
+      ctx.shadowColor = p.colorPrefix + "0.55)";
       ctx.fill();
     }
 
     requestAnimationFrame(animate);
   }
 
-  animate();
+  requestAnimationFrame(animate);
+}
+
+function initMotesCanvas() {
+  setupMoteCanvas(motesCanvas, { fullViewport: true, densityDivisor: 25, maxParticles: 45 });
+  setupMoteCanvas(stageMotesCanvas, { fullViewport: false, densityDivisor: 22, maxParticles: 36 });
 }
 
 /* -------------------------------------------------------------
@@ -269,7 +285,7 @@ function loadChat() {
 
 function renderHeroWelcome() {
   const hero = document.createElement("div");
-  hero.className = "hero-welcome";
+  hero.className = "hero-welcome shimmer-card";
   hero.innerHTML = `
     <div class="mono-tag">WELCOME · DOSSIER ASSISTANT</div>
     <h3>Hi, I represent <em>Thanujashree A.</em></h3>

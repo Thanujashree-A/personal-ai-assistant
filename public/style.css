@@ -394,17 +394,81 @@ body {
 
 /* Main Stage */
 .stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  background: var(--surface-glass);
+  background: rgba(11, 18, 15, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-emerald);
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+}
+
+/* In-Stage Continuous 60fps Ambient Motion */
+.stage-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.stage-bloom {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  will-change: transform, opacity;
+  animation: stageDriftBloom 14s ease-in-out infinite alternate;
+}
+
+.stage-bloom-copper {
+  width: 440px;
+  height: 440px;
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(212, 140, 106, 0.24), transparent 70%);
+}
+
+.stage-bloom-emerald {
+  width: 480px;
+  height: 480px;
+  bottom: -16%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(82, 183, 136, 0.22), transparent 70%);
+  animation-delay: -7s;
+}
+
+.stage-grid {
+  position: absolute;
+  inset: -80px;
+  opacity: 0.065;
+  background-image:
+    linear-gradient(to right, var(--emerald) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--emerald) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: driftGrid 32s linear infinite;
+}
+
+.stage-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainJitter 0.4s steps(4) infinite;
+}
+
+.stage-header,
+.messages,
+.suggestions,
+.composer {
+  position: relative;
+  z-index: 1;
 }
 
 .stage-header {
@@ -864,6 +928,17 @@ body {
   }
 }
 
+@keyframes stageDriftBloom {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate3d(-28px, 22px, 0) scale(1.14);
+    opacity: 0.85;
+  }
+}
+
 @keyframes driftGrid {
   from {
     transform: translate3d(0, 0, 0);
@@ -1107,8 +1182,11 @@ body {
   }
 
   .volumetric-bloom,
+  .stage-bloom,
   .arch-grid-pattern,
+  .stage-grid,
   .grain-overlay,
+  .stage-grain,
   .shimmer-card::before {
     animation: none !important;
   }
