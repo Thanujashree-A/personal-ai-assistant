@@ -1,37 +1,37 @@
-const { SYSTEM_PROMPT } = require("../../profile");
+const { SYSTEM_PROMPT } = require("../profile");
 
 const NVIDIA_API_URL = "https://integrate.api.nvidia.com/v1/chat/completions";
 
-function json(statusCode, payload) {
-  return {
-    statusCode,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-    },
-    body: JSON.stringify(payload),
-  };
+function sendJson(res, statusCode, payload) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  return res.status(statusCode).json(payload);
 }
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") {
-    return json(405, { error: "Method Not Allowed" });
+module.exports = async (req, res) => {
+  if (req.method !== "POST") {
+    return sendJson(res, 405, { error: "Method Not Allowed" });
   }
 
   const apiKey = process.env.NVIDIA_API_KEY || "";
   const model = process.env.NVIDIA_MODEL || "nvidia/nemotron-3.5-lightning-30b-a3b";
 
   if (!apiKey) {
-    return json(500, {
-      error: "NVIDIA_API_KEY is not configured in Netlify environment variables.",
+    return sendJson(res, 500, {
+      error: "NVIDIA_API_KEY is not configured in Vercel environment variables.",
     });
   }
 
-  let body;
-  try {
-    body = JSON.parse(event.body || "{}");
-  } catch {
-    return json(400, { error: "Invalid JSON body." });
+  let body = req.body;
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body || "{}");
+    } catch {
+      return sendJson(res, 400, { error: "Invalid JSON body." });
+    }
+  }
+  if (!body || typeof body !== "object") {
+    body = {};
   }
 
   const incomingMessages = Array.isArray(body.messages) ? body.messages : [];
@@ -47,7 +47,7 @@ exports.handler = async (event) => {
     .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 2000) }));
 
   if (safeMessages.length === 0) {
-    return json(400, { error: "Please send a non-empty message." });
+    return sendJson(res, 400, { error: "Please send a non-empty message." });
   }
 
   let lastError;
@@ -80,7 +80,7 @@ exports.handler = async (event) => {
           data?.detail || data?.error?.message || data?.message || `HTTP ${response.status}`;
         lastError = { status: response.status, message: `NVIDIA API error: ${apiMsg}` };
         if (response.status >= 500 && attempt < 2) continue;
-        return json(response.status, { error: lastError.message });
+        return sendJson(res, response.status, { error: lastError.message });
       }
 
       const rawReply = data?.choices?.[0]?.message?.content;
@@ -92,10 +92,10 @@ exports.handler = async (event) => {
       if (!reply) {
         lastError = { status: 502, message: "No reply returned from the model. Please try again." };
         if (attempt < 2) continue;
-        return json(502, { error: lastError.message });
+        return sendJson(res, 502, { error: lastError.message });
       }
 
-      return json(200, { reply, model });
+      return sendJson(res, 200, { reply, model });
     } catch (err) {
       lastError =
         err.name === "AbortError"
@@ -107,7 +107,7 @@ exports.handler = async (event) => {
     }
   }
 
-  return json(lastError?.status || 502, {
+  return sendJson(res, lastError?.status || 502, {
     error: lastError?.message || "Failed to reach NVIDIA API.",
   });
 };
